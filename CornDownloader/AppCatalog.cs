@@ -119,9 +119,11 @@ namespace CornDownloader
             },
             new AppEntry {
                 Id = "Python.Python.3.12",
+                // Id stays "3.12" so existing packs/presets keep matching; WingetId tracks the current release.
+                // 3.12 is security-fix-only now and its last winget installer was 3.12.10 (Apr 2025).
                 Name = "Python 3", Category = "Dev Tools", IconChar = "🐍",
-                Description = "Popular general-purpose scripting language",
-                WingetId = "Python.Python.3.12",
+                Description = "Popular general-purpose scripting language (3.15)",
+                WingetId = "Python.Python.3.15",
             },
             new AppEntry {
                 Id = "Microsoft.WindowsTerminal",
@@ -423,12 +425,6 @@ namespace CornDownloader
                 Description = "Customizable Windows status bar replacement",
                 WingetId = "AmN.yasb",
             },
-            new AppEntry {
-                Id = "ModernFlyouts.ModernFlyouts",
-                Name = "ModernFlyouts", Category = "Customization", IconChar = "🎨",
-                Description = "Modern-styled volume/media overlay for Windows",
-                WingetId = "ModernFlyouts.ModernFlyouts",
-            },
 
             // ── BROWSERS (additions) ──────────────────────────────────────────
             new AppEntry {
@@ -469,7 +465,11 @@ namespace CornDownloader
                 Id = "Medal.Medal",
                 Name = "Medal", Category = "Gaming", IconChar = "🥇",
                 Description = "Clip and share your best gaming moments",
+                // winget manifest is stuck on 4.2309 (Jan 2024) and its installer URL now 404s;
+                // the direct link always redirects to the current build.
                 WingetId = "MedalB.V.Medal",
+                DirectUrl = "https://install.medal.tv/MedalSetup.exe",
+                FileName = "MedalSetup.exe",
             },
             new AppEntry {
                 Id = "PrismLauncher.PrismLauncher",
@@ -886,14 +886,14 @@ namespace CornDownloader
                 // NOTE: NVIDIA App is NOT on winget — Microsoft's validation pipeline
                 // requires physical NVIDIA hardware to test against, which has blocked
                 // the community package (see microsoft/winget-pkgs discussion #200910).
-                // DirectUrl below is version-pinned (11.0.8.299) since NVIDIA does not
+                // DirectUrl below is version-pinned (11.0.9.603) since NVIDIA does not
                 // publish a stable "latest" redirect link like Firefox/Brave/VS Code do.
                 // This WILL go stale — revisit periodically or replace with a small
                 // scraper against nvidia.com/en-us/software/nvidia-app/ if that's worth it.
                 Name = "NVIDIA App", Category = "Utilities & System Tools", IconChar = "🟩",
                 Description = "GPU driver updates, game optimization, and overlay tools",
                 WingetId = null,
-                DirectUrl = "https://us.download.nvidia.com/nvapp/client/11.0.8.299/NVIDIA_app_v11.0.8.299.exe",
+                DirectUrl = "https://us.download.nvidia.com/nvapp/client/11.0.9.603/x64/NVIDIA_app_v11.0.9.603_x64.exe",
                 FileName = "NVIDIA_app_setup.exe",
                 // NVIDIA's installer uses its own switch set, not the default flags.
                 SilentArgs = "-s -noreboot -noeula -nofinish -passive",
@@ -988,9 +988,10 @@ namespace CornDownloader
             },
             new AppEntry {
                 Id = "EclipseAdoptium.Temurin.21.JDK",
-                Name = "Java 21 (Temurin JDK)", Category = "Dev Tools", IconChar = "☕",
-                Description = "Free OpenJDK 21 LTS build from Eclipse Adoptium",
-                WingetId = "EclipseAdoptium.Temurin.21.JDK",
+                // Id kept for pack compatibility; JDK 25 is the current LTS.
+                Name = "Java 25 (Temurin JDK)", Category = "Dev Tools", IconChar = "☕",
+                Description = "Free OpenJDK 25 LTS build from Eclipse Adoptium",
+                WingetId = "EclipseAdoptium.Temurin.25.JDK",
             },
             new AppEntry {
                 Id = "Oven-sh.Bun",
@@ -1178,7 +1179,11 @@ namespace CornDownloader
                 Id = "RustDesk.RustDesk",
                 Name = "RustDesk", Category = "Utilities & System Tools", IconChar = "🛰️",
                 Description = "Open-source remote desktop (TeamViewer alternative)",
+                // Pulled from winget-pkgs in Mar 2026 (re-add PR pending). The pinned MSI is the
+                // fallback until it's back; bump it with each RustDesk release.
                 WingetId = "RustDesk.RustDesk",
+                DirectUrl = "https://github.com/rustdesk/rustdesk/releases/download/1.5.5/rustdesk-1.5.5-x86_64.msi",
+                FileName = "rustdesk-setup.msi",
             },
             new AppEntry {
                 Id = "qBittorrent.qBittorrent",
@@ -1198,7 +1203,7 @@ namespace CornDownloader
                 Id = "Armin2208.WindowsAutoNightMode",
                 Name = "Auto Dark Mode", Category = "Customization", IconChar = "🌓",
                 Description = "Switch light/dark theme on a schedule or at sunset",
-                WingetId = "Armin2208.WindowsAutoNightMode",
+                WingetId = "ArminOsaj.AutoDarkMode",   // publisher renamed; the old id is gone from winget
             },
             new AppEntry {
                 Id = "Nilesoft.Shell",
@@ -1255,6 +1260,526 @@ namespace CornDownloader
                 Name = "Portmaster", Category = "Security & Privacy", IconChar = "🚦",
                 Description = "Open-source application firewall and network monitor",
                 WingetId = "Safing.Portmaster",
+            },
+
+            // ── BROWSERS (batch 5 — Dec 2026) ────────────────────────────────────
+            new AppEntry {
+                Id = "MullvadVPN.MullvadBrowser",
+                Name = "Mullvad Browser", Category = "Browsers", IconChar = "🕶️",
+                Description = "Tor Project-built privacy browser, no Tor network required",
+                WingetId = "MullvadVPN.MullvadBrowser",
+            },
+            new AppEntry {
+                Id = "eloston.ungoogled-chromium",
+                Name = "Ungoogled Chromium", Category = "Browsers", IconChar = "⚪",
+                Description = "Chromium with Google web services stripped out",
+                WingetId = "eloston.ungoogled-chromium",
+            },
+
+            // ── DEV TOOLS (batch 5 — Dec 2026) ───────────────────────────────────
+            new AppEntry {
+                Id = "Anysphere.Cursor",
+                Name = "Cursor", Category = "Dev Tools", IconChar = "🖱️",
+                Description = "AI-first code editor built on VS Code",
+                WingetId = "Anysphere.Cursor",
+            },
+            new AppEntry {
+                Id = "VSCodium.VSCodium",
+                Name = "VSCodium", Category = "Dev Tools", IconChar = "💠",
+                Description = "Telemetry-free, MIT-licensed build of VS Code",
+                WingetId = "VSCodium.VSCodium",
+            },
+            new AppEntry {
+                Id = "Microsoft.VisualStudio.BuildTools",
+                Name = "VS Build Tools 2026", Category = "Dev Tools", IconChar = "🏗️",
+                Description = "MSVC compilers and MSBuild without the full IDE",
+                WingetId = "Microsoft.VisualStudio.BuildTools",
+            },
+            new AppEntry {
+                Id = "astral-sh.uv",
+                Name = "uv", Category = "Dev Tools", IconChar = "⚡",
+                Description = "Extremely fast Python package and project manager",
+                WingetId = "astral-sh.uv",
+            },
+            new AppEntry {
+                Id = "pnpm.pnpm",
+                Name = "pnpm", Category = "Dev Tools", IconChar = "📦",
+                Description = "Fast, disk-efficient Node.js package manager",
+                WingetId = "pnpm.pnpm",
+            },
+            new AppEntry {
+                Id = "DenoLand.Deno",
+                Name = "Deno", Category = "Dev Tools", IconChar = "🦕",
+                Description = "Secure JavaScript and TypeScript runtime",
+                WingetId = "DenoLand.Deno",
+            },
+            new AppEntry {
+                Id = "JesseDuffield.lazygit",
+                Name = "lazygit", Category = "Dev Tools", IconChar = "🦥",
+                Description = "Terminal UI for Git commands",
+                WingetId = "JesseDuffield.lazygit",
+            },
+            new AppEntry {
+                Id = "GodotEngine.GodotEngine",
+                Name = "Godot Engine", Category = "Dev Tools", IconChar = "🤖",
+                Description = "Open-source 2D and 3D game engine",
+                WingetId = "GodotEngine.GodotEngine",
+            },
+            new AppEntry {
+                Id = "Unity.UnityHub",
+                Name = "Unity Hub", Category = "Dev Tools", IconChar = "🧊",
+                Description = "Install and manage Unity editor versions",
+                WingetId = "Unity.UnityHub",
+            },
+            new AppEntry {
+                Id = "Ollama.Ollama",
+                Name = "Ollama", Category = "Dev Tools", IconChar = "🦙",
+                Description = "Run large language models locally",
+                WingetId = "Ollama.Ollama",
+            },
+            new AppEntry {
+                Id = "ElementLabs.LMStudio",
+                Name = "LM Studio", Category = "Dev Tools", IconChar = "🧠",
+                Description = "Download and chat with local LLMs in a GUI",
+                WingetId = "ElementLabs.LMStudio",
+            },
+            new AppEntry {
+                Id = "RedHat.Podman-Desktop",
+                Name = "Podman Desktop", Category = "Dev Tools", IconChar = "🦭",
+                Description = "Daemonless container engine with a desktop UI",
+                WingetId = "RedHat.Podman-Desktop",
+            },
+            new AppEntry {
+                Id = "Mobatek.MobaXterm",
+                Name = "MobaXterm", Category = "Dev Tools", IconChar = "🖥️",
+                Description = "Tabbed SSH/RDP client with built-in X11 server",
+                WingetId = "Mobatek.MobaXterm",
+            },
+
+            // ── MEDIA & ENTERTAINMENT (batch 5 — Dec 2026) ───────────────────────
+            new AppEntry {
+                Id = "shinchiro.mpv",
+                Name = "mpv", Category = "Media & Entertainment", IconChar = "🎞️",
+                Description = "Minimal, scriptable, high-quality media player",
+                WingetId = "shinchiro.mpv",
+            },
+            new AppEntry {
+                Id = "Jellyfin.JellyfinMediaPlayer",
+                Name = "Jellyfin Media Player", Category = "Media & Entertainment", IconChar = "🪼",
+                Description = "Desktop client for your Jellyfin media server",
+                WingetId = "Jellyfin.JellyfinMediaPlayer",
+            },
+            new AppEntry {
+                Id = "NickeManarin.ScreenToGif",
+                Name = "ScreenToGif", Category = "Media & Entertainment", IconChar = "🎥",
+                Description = "Record the screen to GIF/video with a built-in editor",
+                WingetId = "NickeManarin.ScreenToGif",
+            },
+            new AppEntry {
+                Id = "Upscayl.Upscayl",
+                Name = "Upscayl", Category = "Media & Entertainment", IconChar = "🔍",
+                Description = "Free AI image upscaler",
+                WingetId = "Upscayl.Upscayl",
+            },
+            new AppEntry {
+                Id = "IrfanSkiljan.IrfanView",
+                Name = "IrfanView", Category = "Media & Entertainment", IconChar = "🖼️",
+                Description = "Fast, tiny image viewer and batch converter",
+                WingetId = "IrfanSkiljan.IrfanView",
+            },
+            new AppEntry {
+                Id = "darktable.darktable",
+                Name = "darktable", Category = "Media & Entertainment", IconChar = "📷",
+                Description = "Open-source RAW photo editor (Lightroom alternative)",
+                WingetId = "darktable.darktable",
+            },
+            new AppEntry {
+                Id = "Cockos.REAPER",
+                Name = "REAPER", Category = "Media & Entertainment", IconChar = "🎚️",
+                Description = "Full-featured digital audio workstation",
+                WingetId = "Cockos.REAPER",
+            },
+            new AppEntry {
+                Id = "VB-Audio.Voicemeeter.Banana",
+                Name = "Voicemeeter Banana", Category = "Media & Entertainment", IconChar = "🍌",
+                Description = "Virtual audio mixer for streaming and calls",
+                WingetId = "VB-Audio.Voicemeeter.Banana",
+            },
+            new AppEntry {
+                Id = "Elgato.StreamDeck",
+                Name = "Elgato Stream Deck", Category = "Media & Entertainment", IconChar = "🎛️",
+                Description = "Configure Stream Deck keys, actions and plugins",
+                WingetId = "Elgato.StreamDeck",
+            },
+
+            // ── PRODUCTIVITY (batch 5 — Dec 2026) ────────────────────────────────
+            new AppEntry {
+                Id = "Microsoft.Teams",
+                Name = "Microsoft Teams", Category = "Productivity", IconChar = "👥",
+                Description = "Chat, meetings and classes for school and work",
+                WingetId = "Microsoft.Teams",
+            },
+            new AppEntry {
+                Id = "Element.Element",
+                Name = "Element", Category = "Productivity", IconChar = "💬",
+                Description = "Encrypted Matrix chat client",
+                WingetId = "Element.Element",
+            },
+            new AppEntry {
+                Id = "OpenAI.ChatGPT",
+                Name = "ChatGPT Desktop", Category = "Productivity", IconChar = "✨",
+                Description = "OpenAI's desktop app for ChatGPT and Codex",
+                WingetId = "OpenAI.ChatGPT",
+            },
+            new AppEntry {
+                Id = "Google.GoogleDrive",
+                Name = "Google Drive", Category = "Productivity", IconChar = "📁",
+                Description = "Sync Google Drive files to File Explorer",
+                WingetId = "Google.GoogleDrive",
+            },
+            new AppEntry {
+                Id = "Dropbox.Dropbox",
+                Name = "Dropbox", Category = "Productivity", IconChar = "🗃️",
+                Description = "Cloud file sync and sharing",
+                WingetId = "Dropbox.Dropbox",
+            },
+            new AppEntry {
+                Id = "Proton.ProtonDrive",
+                Name = "Proton Drive", Category = "Productivity", IconChar = "☁️",
+                Description = "End-to-end encrypted cloud storage",
+                WingetId = "Proton.ProtonDrive",
+            },
+            new AppEntry {
+                Id = "JGraph.Draw",
+                Name = "draw.io", Category = "Productivity", IconChar = "📐",
+                Description = "Diagrams, flowcharts and network maps offline",
+                WingetId = "JGraph.Draw",
+            },
+            new AppEntry {
+                Id = "geeksoftwareGmbH.PDF24Creator",
+                Name = "PDF24 Creator", Category = "Productivity", IconChar = "📄",
+                Description = "Free toolbox to merge, split, compress and convert PDFs",
+                WingetId = "geeksoftwareGmbH.PDF24Creator",
+            },
+            new AppEntry {
+                Id = "calibre.calibre",
+                Name = "calibre", Category = "Productivity", IconChar = "📚",
+                Description = "E-book library manager, converter and reader",
+                WingetId = "calibre.calibre",
+            },
+            new AppEntry {
+                Id = "Xournal++.Xournal++",
+                Name = "Xournal++", Category = "Productivity", IconChar = "✍️",
+                Description = "Handwritten notes and PDF annotation (great with a pen)",
+                WingetId = "Xournal++.Xournal++",
+            },
+
+            // ── GAMING (batch 5 — Dec 2026) ──────────────────────────────────────
+            new AppEntry {
+                Id = "Modrinth.ModrinthApp",
+                Name = "Modrinth App", Category = "Gaming", IconChar = "🟢",
+                Description = "Open-source Minecraft launcher for Modrinth modpacks",
+                WingetId = "Modrinth.ModrinthApp",
+            },
+            new AppEntry {
+                Id = "Overwolf.CurseForge",
+                Name = "CurseForge", Category = "Gaming", IconChar = "🔥",
+                Description = "Mod and modpack manager for Minecraft and more",
+                WingetId = "Overwolf.CurseForge",
+            },
+            new AppEntry {
+                Id = "Amazon.Games",
+                Name = "Amazon Games", Category = "Gaming", IconChar = "📦",
+                Description = "Launcher for Prime Gaming and Amazon games",
+                WingetId = "Amazon.Games",
+            },
+            new AppEntry {
+                Id = "Nvidia.GeForceNow",
+                Name = "GeForce NOW", Category = "Gaming", IconChar = "☁️",
+                Description = "Stream your PC game library from the cloud",
+                WingetId = "Nvidia.GeForceNow",
+            },
+            new AppEntry {
+                Id = "PCSX2Team.PCSX2",
+                Name = "PCSX2", Category = "Gaming", IconChar = "🕹️",
+                Description = "PlayStation 2 emulator",
+                WingetId = "PCSX2Team.PCSX2",
+            },
+            new AppEntry {
+                Id = "PPSSPPTeam.PPSSPP",
+                Name = "PPSSPP", Category = "Gaming", IconChar = "🎮",
+                Description = "PSP emulator",
+                WingetId = "PPSSPPTeam.PPSSPP",
+            },
+            new AppEntry {
+                Id = "Stenzek.DuckStation",
+                Name = "DuckStation", Category = "Gaming", IconChar = "🦆",
+                Description = "Fast PlayStation 1 emulator",
+                WingetId = "Stenzek.DuckStation",
+            },
+            new AppEntry {
+                Id = "Cemu.Cemu",
+                Name = "Cemu", Category = "Gaming", IconChar = "🍄",
+                Description = "Wii U emulator",
+                WingetId = "Cemu.Cemu",
+            },
+            new AppEntry {
+                Id = "SteelSeries.GG",
+                Name = "SteelSeries GG", Category = "Gaming", IconChar = "⚙️",
+                Description = "Settings and Sonar audio for SteelSeries gear",
+                WingetId = "SteelSeries.GG",
+            },
+            new AppEntry {
+                Id = "Corsair.iCUE.5",
+                Name = "Corsair iCUE", Category = "Gaming", IconChar = "🌈",
+                Description = "Lighting, fans and macros for Corsair hardware",
+                WingetId = "Corsair.iCUE.5",
+            },
+            new AppEntry {
+                Id = "OpenRGB.OpenRGB",
+                Name = "OpenRGB", Category = "Gaming", IconChar = "🔆",
+                Description = "Open-source RGB control for every brand",
+                WingetId = "OpenRGB.OpenRGB",
+            },
+            new AppEntry {
+                Id = "WhirlwindFX.SignalRgb",
+                Name = "SignalRGB", Category = "Gaming", IconChar = "💡",
+                Description = "Sync RGB lighting across devices and games",
+                WingetId = "WhirlwindFX.SignalRgb",
+            },
+            new AppEntry {
+                Id = "Mumble.Mumble.Client",
+                Name = "Mumble", Category = "Gaming", IconChar = "🎧",
+                Description = "Low-latency open-source voice chat",
+                WingetId = "Mumble.Mumble.Client",
+            },
+
+            // ── UTILITIES & SYSTEM TOOLS (batch 5 — Dec 2026) ────────────────────
+            new AppEntry {
+                Id = "Microsoft.Sysinternals.Suite",
+                Name = "Sysinternals Suite", Category = "Utilities & System Tools", IconChar = "🧰",
+                Description = "Every Sysinternals tool in one folder",
+                WingetId = "Microsoft.Sysinternals.Suite",
+            },
+            new AppEntry {
+                Id = "Rem0o.FanControl",
+                Name = "Fan Control", Category = "Utilities & System Tools", IconChar = "🌀",
+                Description = "Custom fan curves from any temperature sensor",
+                WingetId = "Rem0o.FanControl",
+            },
+            new AppEntry {
+                Id = "LibreHardwareMonitor.LibreHardwareMonitor",
+                Name = "Libre Hardware Monitor", Category = "Utilities & System Tools", IconChar = "🌡️",
+                Description = "Open-source temps, fan speeds, voltages and loads",
+                WingetId = "LibreHardwareMonitor.LibreHardwareMonitor",
+            },
+            new AppEntry {
+                Id = "OCBase.OCCT.Personal",
+                Name = "OCCT", Category = "Utilities & System Tools", IconChar = "🔥",
+                Description = "CPU/GPU/RAM stress testing and stability checks",
+                WingetId = "OCBase.OCCT.Personal",
+            },
+            new AppEntry {
+                Id = "Giorgiotani.Peazip",
+                Name = "PeaZip", Category = "Utilities & System Tools", IconChar = "🫛",
+                Description = "Open-source archiver with 200+ formats",
+                WingetId = "Giorgiotani.Peazip",
+            },
+            new AppEntry {
+                Id = "FilesCommunity.Files",
+                Name = "Files", Category = "Utilities & System Tools", IconChar = "🗂️",
+                Description = "Modern tabbed file manager for Windows",
+                WingetId = "FilesCommunity.Files",
+            },
+            new AppEntry {
+                Id = "CodeSector.TeraCopy",
+                Name = "TeraCopy", Category = "Utilities & System Tools", IconChar = "📋",
+                Description = "Faster, verified file copying with a queue",
+                WingetId = "CodeSector.TeraCopy",
+            },
+            new AppEntry {
+                Id = "JAMSoftware.TreeSize.Free",
+                Name = "TreeSize Free", Category = "Utilities & System Tools", IconChar = "🌳",
+                Description = "See which folders are eating your disk",
+                WingetId = "JAMSoftware.TreeSize.Free",
+            },
+            new AppEntry {
+                Id = "QL-Win.QuickLook",
+                Name = "QuickLook", Category = "Utilities & System Tools", IconChar = "👁️",
+                Description = "Press Space to preview any file, macOS-style",
+                WingetId = "QL-Win.QuickLook",
+            },
+            new AppEntry {
+                Id = "flux.flux",
+                Name = "f.lux", Category = "Utilities & System Tools", IconChar = "🌙",
+                Description = "Warms your display at night",
+                WingetId = "flux.flux",
+            },
+            new AppEntry {
+                Id = "Sandboxie.Plus",
+                Name = "Sandboxie Plus", Category = "Utilities & System Tools", IconChar = "📦",
+                Description = "Run programs in an isolated sandbox",
+                WingetId = "Sandboxie.Plus",
+            },
+            new AppEntry {
+                Id = "Balena.Etcher",
+                Name = "balenaEtcher", Category = "Utilities & System Tools", IconChar = "💿",
+                Description = "Flash OS images to USB drives and SD cards",
+                WingetId = "Balena.Etcher",
+            },
+            new AppEntry {
+                Id = "RaspberryPiFoundation.RaspberryPiImager",
+                Name = "Raspberry Pi Imager", Category = "Utilities & System Tools", IconChar = "🍓",
+                Description = "Write Raspberry Pi OS and others to SD cards",
+                WingetId = "RaspberryPiFoundation.RaspberryPiImager",
+            },
+            new AppEntry {
+                Id = "AnyDesk.AnyDesk",
+                Name = "AnyDesk", Category = "Utilities & System Tools", IconChar = "🔴",
+                Description = "Fast remote desktop access",
+                WingetId = "AnyDesk.AnyDesk",
+            },
+            new AppEntry {
+                Id = "TeamViewer.TeamViewer",
+                Name = "TeamViewer", Category = "Utilities & System Tools", IconChar = "🔵",
+                Description = "Remote access and support",
+                WingetId = "TeamViewer.TeamViewer",
+            },
+            new AppEntry {
+                Id = "angryziber.AngryIPScanner",
+                Name = "Angry IP Scanner", Category = "Utilities & System Tools", IconChar = "😠",
+                Description = "Fast network IP and port scanner",
+                WingetId = "angryziber.AngryIPScanner",
+            },
+
+            // ── CUSTOMIZATION (batch 5 — Dec 2026) ───────────────────────────────
+            new AppEntry {
+                Id = "Seelen.SeelenUI",
+                Name = "Seelen UI", Category = "Customization", IconChar = "🧩",
+                Description = "Fully customizable desktop environment layer",
+                WingetId = "Seelen.SeelenUI",
+            },
+            new AppEntry {
+                Id = "Open-Shell.Open-Shell-Menu",
+                Name = "Open-Shell", Category = "Customization", IconChar = "🐚",
+                Description = "Classic Start menu and Explorer tweaks",
+                WingetId = "Open-Shell.Open-Shell-Menu",
+            },
+            new AppEntry {
+                Id = "MicaForEveryone.MicaForEveryone",
+                Name = "Mica For Everyone", Category = "Customization", IconChar = "🪟",
+                Description = "Mica/acrylic backdrops on any app's title bar",
+                WingetId = "MicaForEveryone.MicaForEveryone",
+            },
+            new AppEntry {
+                Id = "t1m0thyj.WinDynamicDesktop",
+                Name = "WinDynamicDesktop", Category = "Customization", IconChar = "🌅",
+                Description = "macOS-style wallpapers that change with the sun",
+                WingetId = "t1m0thyj.WinDynamicDesktop",
+            },
+            new AppEntry {
+                Id = "glzr-io.zebar",
+                Name = "Zebar", Category = "Customization", IconChar = "📊",
+                Description = "Custom status bars and widgets (pairs with GlazeWM)",
+                WingetId = "glzr-io.zebar",
+            },
+
+            // ── SECURITY & PRIVACY (batch 5 — Dec 2026) ──────────────────────────
+            new AppEntry {
+                Id = "Oracle.VirtualBox",
+                Name = "VirtualBox", Category = "Security & Privacy", IconChar = "📦",
+                Description = "Free virtual machines for labs and testing",
+                WingetId = "Oracle.VirtualBox",
+            },
+            new AppEntry {
+                Id = "x64dbg.x64dbg",
+                Name = "x64dbg", Category = "Security & Privacy", IconChar = "🐞",
+                Description = "Open-source debugger for reverse engineering",
+                WingetId = "x64dbg.x64dbg",
+            },
+            new AppEntry {
+                Id = "WerWolv.ImHex",
+                Name = "ImHex", Category = "Security & Privacy", IconChar = "🔣",
+                Description = "Hex editor for reverse engineers with pattern language",
+                WingetId = "WerWolv.ImHex",
+            },
+            new AppEntry {
+                Id = "dnSpyEx.dnSpy",
+                Name = "dnSpyEx", Category = "Security & Privacy", IconChar = "🔬",
+                Description = ".NET debugger and decompiler",
+                WingetId = "dnSpyEx.dnSpy",
+            },
+            new AppEntry {
+                Id = "SleuthKit.Autopsy",
+                Name = "Autopsy", Category = "Security & Privacy", IconChar = "🕵️",
+                Description = "Digital forensics platform (The Sleuth Kit GUI)",
+                WingetId = "SleuthKit.Autopsy",
+            },
+            new AppEntry {
+                Id = "ZAP.ZAP",
+                Name = "ZAP", Category = "Security & Privacy", IconChar = "⚡",
+                Description = "OWASP web app security scanner and proxy",
+                WingetId = "ZAP.ZAP",
+            },
+            new AppEntry {
+                Id = "mitmproxy.mitmproxy",
+                Name = "mitmproxy", Category = "Security & Privacy", IconChar = "🪝",
+                Description = "Interactive TLS-capable intercepting proxy",
+                WingetId = "mitmproxy.mitmproxy",
+            },
+            new AppEntry {
+                Id = "Telerik.Fiddler.Classic",
+                Name = "Fiddler Classic", Category = "Security & Privacy", IconChar = "🎻",
+                Description = "Free HTTP(S) debugging proxy",
+                WingetId = "Telerik.Fiddler.Classic",
+            },
+            new AppEntry {
+                Id = "Microsoft.Sysinternals.ProcessMonitor",
+                Name = "Process Monitor", Category = "Security & Privacy", IconChar = "📡",
+                Description = "Live file, registry and process activity",
+                WingetId = "Microsoft.Sysinternals.ProcessMonitor",
+            },
+            new AppEntry {
+                Id = "Microsoft.Sysinternals.Sysmon",
+                Name = "Sysmon", Category = "Security & Privacy", IconChar = "🛰️",
+                Description = "Logs process, network and file events to the event log",
+                WingetId = "Microsoft.Sysinternals.Sysmon",
+            },
+            new AppEntry {
+                Id = "GnuPG.Gpg4win",
+                Name = "Gpg4win", Category = "Security & Privacy", IconChar = "🔏",
+                Description = "GnuPG encryption and signing with Kleopatra",
+                WingetId = "GnuPG.Gpg4win",
+            },
+            new AppEntry {
+                Id = "DominikReichl.KeePass",
+                Name = "KeePass", Category = "Security & Privacy", IconChar = "🗝️",
+                Description = "Classic open-source password manager",
+                WingetId = "DominikReichl.KeePass",
+            },
+            new AppEntry {
+                Id = "Proton.ProtonPass",
+                Name = "Proton Pass", Category = "Security & Privacy", IconChar = "🛂",
+                Description = "Open-source end-to-end encrypted password manager",
+                WingetId = "Proton.ProtonPass",
+            },
+            new AppEntry {
+                Id = "ente-io.auth-desktop",
+                Name = "Ente Auth", Category = "Security & Privacy", IconChar = "🔢",
+                Description = "Open-source 2FA codes with encrypted sync",
+                WingetId = "ente-io.auth-desktop",
+            },
+            new AppEntry {
+                Id = "Yubico.Authenticator",
+                Name = "Yubico Authenticator", Category = "Security & Privacy", IconChar = "🔑",
+                Description = "TOTP codes stored on your YubiKey",
+                WingetId = "Yubico.Authenticator",
+            },
+            new AppEntry {
+                Id = "MullvadVPN.MullvadVPN",
+                Name = "Mullvad VPN", Category = "Security & Privacy", IconChar = "🛡️",
+                Description = "Privacy-first VPN with no account email",
+                WingetId = "MullvadVPN.MullvadVPN",
             },
 
         };

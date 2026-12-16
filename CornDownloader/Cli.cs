@@ -43,7 +43,7 @@ namespace CornDownloader
                 string a = args[i];
                 string Next(string flag)
                 {
-                    if (i + 1 >= args.Length || args[i + 1].StartsWith("--")) { o.Error = $"{flag} requires a value."; return null; }
+                    if (i + 1 >= args.Length || args[i + 1].StartsWith("--", StringComparison.Ordinal)) { o.Error = $"{flag} requires a value."; return null; }
                     return args[++i];
                 }
 
@@ -182,8 +182,7 @@ namespace CornDownloader
 
             if (opts.PackPath != null)
             {
-                var pack = JsonSerializer.Deserialize<SelectionPack>(File.ReadAllText(opts.PackPath),
-                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                var pack = SettingsManager.ReadPack(opts.PackPath);
                 foreach (var p in pack?.Apps ?? new List<PackedApp>())
                     wanted.Add((p.Id, p.Name, p.PinnedVersion));
             }

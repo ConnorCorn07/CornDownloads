@@ -4,7 +4,6 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -491,7 +490,7 @@ namespace CornDownloader
 
             try
             {
-                File.WriteAllText(dlg.FileName, JsonSerializer.Serialize(pack, new JsonSerializerOptions { WriteIndented = true }));
+                SettingsManager.WritePack(dlg.FileName, pack);
                 _statusLabel.Text = $"✔ Exported {selected.Count} apps.";
                 Log($"[EXPORT] {selected.Count} apps → {dlg.FileName}");
             }
@@ -513,8 +512,7 @@ namespace CornDownloader
 
             try
             {
-                var pack = JsonSerializer.Deserialize<SelectionPack>(File.ReadAllText(dlg.FileName),
-                    new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                var pack = SettingsManager.ReadPack(dlg.FileName);
 
                 if (pack?.Apps == null || pack.Apps.Count == 0)
                 {
@@ -975,7 +973,7 @@ namespace CornDownloader
                 "Media & Entertainment"    => "MEDIA & ENTERTAIN.",
                 "Utilities & System Tools" => "UTILITIES & SYS.",
                 "Security & Privacy"       => "SECURITY & PRIV.",
-                _                          => category.ToUpper()
+                _                          => category.ToUpperInvariant()
             };
 
             int total = category == "All" ? AppCatalog.All.Count : AppCatalog.All.Count(a => a.Category == category);

@@ -31,6 +31,7 @@ namespace CornDownloader
         public InstallStatus Status { get; set; }
         public string Message { get; set; }
         public bool RebootRequired { get; set; }
+        public int ExitCode { get; set; }   // winget / installer exit code behind Status (0 when not applicable)
     }
 
     public class DownloadManager
@@ -189,7 +190,7 @@ namespace CornDownloader
                 foreach (var line in r.Output.Split('\n'))
                 {
                     string t = line.Trim();
-                    if (!pastHeader) { if (t.StartsWith("---")) pastHeader = true; continue; }
+                    if (!pastHeader) { if (t.StartsWith("---", StringComparison.Ordinal)) pastHeader = true; continue; }
                     if (t.Length > 0 && (char.IsDigit(t[0]) || t[0] == 'v')) versions.Add(t);
                 }
             }
@@ -270,6 +271,7 @@ namespace CornDownloader
             else if (r.Succeeded)     { result.Status = InstallStatus.Success; result.Message = successMsg; }
             else                      { result.Status = InstallStatus.Failed;  result.Message = $"winget: {ExitCodes.Describe(r.ExitCode)}"; }
             result.RebootRequired = ExitCodes.NeedsReboot(r.ExitCode);
+            result.ExitCode       = r.ExitCode;
             return result;
         }
 
@@ -299,9 +301,22 @@ namespace CornDownloader
                 return result;
             }
 
-            return useWinget
-                ? await InstallViaWinget(app, result, onProgress, ct)
-                : await InstallViaDirectUrl(app, downloadFolder, result, onProgress, ct);
+            if (!useWinget)
+                return await InstallViaDirectUrl(app, downloadFolder, result, onProgress, ct);
+
+            result = await InstallViaWinget(app, result, onProgress, ct);
+
+            // Package pulled from winget-pkgs, dead installer link or stale hash: the vendor's
+            // own "latest" link usually still works, so use it instead of failing the app.
+            // Not for a pinned version: the direct link would silently install latest instead.
+            if (result.Status == InstallStatus.Failed && hasDirect && string.IsNullOrEmpty(app.PinnedVersion)
+                && ExitCodes.IsWingetSourceProblem(result.ExitCode))
+            {
+                SessionLog.Write($"[FALLBACK] {app.Name}: {result.Message} — trying direct download");
+                onProgress?.Invoke($"winget couldn't install {app.Name} ({ExitCodes.Describe(result.ExitCode)}) — trying direct download...");
+                result = await InstallViaDirectUrl(app, downloadFolder, new InstallResult { App = app }, onProgress, ct);
+            }
+            return result;
         }
 
         // ── Direct URL: download (resumable, verified) + run installer ──────
@@ -446,7 +461,7 @@ namespace CornDownloader
                 stallCts.CancelAfter(StallTimeout);
                 while (true)
                 {
-                    try { bytes = await stream.ReadAsync(buffer, 0, buffer.Length, stallCts.Token); }
+                    try { bytes = await stream.ReadAsync(buffer, stallCts.Token); }
                     catch (OperationCanceledException) when (!ct.IsCancellationRequested)
                     {
                         throw new IOException($"Download stalled — no data for {StallTimeout.TotalSeconds:0}s. Retry to resume.");
@@ -454,7 +469,7 @@ namespace CornDownloader
                     if (bytes <= 0) break;
                     stallCts.CancelAfter(StallTimeout);   // reset the watchdog on every chunk
 
-                    await file.WriteAsync(buffer, 0, bytes, ct);
+                    await file.WriteAsync(buffer.AsMemory(0, bytes), ct);
                     read += bytes;
                     if (total > 0)
                     {
@@ -550,7 +565,8 @@ namespace CornDownloader
                             onAppProgress?.Invoke(app, InstallStatus.Installing, $"Starting {app.Name}...");
                             result = await InstallAsync(app, downloadFolder, preferWinget,
                                 msg => onAppProgress?.Invoke(app,
-                                    msg.StartsWith("Downloading") || msg.StartsWith("Resuming") ? InstallStatus.Downloading : InstallStatus.Installing, msg), ct);
+                                    msg.StartsWith("Downloading", StringComparison.Ordinal) || msg.StartsWith("Resuming", StringComparison.Ordinal)
+                                        ? InstallStatus.Downloading : InstallStatus.Installing, msg), ct);
                         }
                     }
                     catch (OperationCanceledException)

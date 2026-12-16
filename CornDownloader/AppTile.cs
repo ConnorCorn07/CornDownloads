@@ -27,6 +27,7 @@ namespace CornDownloader
         private          Label       _updateBadge;
         private          ComboBox    _versionPicker;
         private          Button      _versionToggle;
+        private          bool        _versionsLoaded;   // winget list fetched (a pinned pack adds one item first)
         private          RichTextBox _tileLog;
         private          Panel       _logDrawer;
         private          Button      _logToggleBtn;
@@ -192,7 +193,7 @@ namespace CornDownloader
 
             var catBadge = new Label
             {
-                Text      = app.Category.ToUpper(),
+                Text      = app.Category.ToUpperInvariant(),
                 ForeColor = Theme.MUTED,
                 BackColor = Color.Transparent,
                 AutoSize  = true,
@@ -459,7 +460,7 @@ namespace CornDownloader
 
             bool show = !_versionPicker.Visible;
 
-            if (show && _versionPicker.Items.Count <= 1)
+            if (show && !_versionsLoaded)
             {
                 // Lazy-load versions from winget on first open
                 _versionToggle.Text    = "...";
@@ -468,16 +469,16 @@ namespace CornDownloader
                 try { versions = await _dm.GetAvailableVersionsAsync(_app); }
                 catch (Exception ex) { SessionLog.Write("VERSIONS", ex); versions = new List<string>(); }
                 if (IsDisposed) return;
+                _versionsLoaded = versions.Count > 0;   // empty = winget slow/offline, try again next open
+                string pinned = _app.PinnedVersion;
                 _versionPicker.Items.Clear();
                 _versionPicker.Items.Add("latest (default)");
                 foreach (var v in versions) _versionPicker.Items.Add(v);
-                // Re-select pinned version if it exists
-                if (!string.IsNullOrEmpty(_app.PinnedVersion))
-                {
-                    int idx = _versionPicker.Items.IndexOf(_app.PinnedVersion);
-                    _versionPicker.SelectedIndex = idx >= 0 ? idx : 0;
-                }
-                else _versionPicker.SelectedIndex = 0;
+                // Keep a pin from a pack even when winget doesn't list it, so opening the
+                // picker never silently unpins the app.
+                if (!string.IsNullOrEmpty(pinned) && !_versionPicker.Items.Contains(pinned))
+                    _versionPicker.Items.Add(pinned);
+                _versionPicker.SelectedIndex = string.IsNullOrEmpty(pinned) ? 0 : _versionPicker.Items.IndexOf(pinned);
                 _versionToggle.Enabled = true;
                 RefreshVersionToggle();
             }
@@ -693,7 +694,7 @@ namespace CornDownloader
 
             var lbl = new Label
             {
-                Text      = $"{emoji}  {title.ToUpper()}",
+                Text      = $"{emoji}  {title.ToUpperInvariant()}",
                 Font      = Theme.Font(Theme.MonoFont, 8.5f, FontStyle.Bold),
                 UseMnemonic = false,
                 ForeColor = Theme.ACCENT,

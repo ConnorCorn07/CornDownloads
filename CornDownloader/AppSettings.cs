@@ -23,7 +23,15 @@ namespace CornDownloader
 
     internal static class SettingsManager
     {
-        private static readonly JsonSerializerOptions _json = new JsonSerializerOptions { WriteIndented = true };
+        private static readonly JsonSerializerOptions _json     = new JsonSerializerOptions { WriteIndented = true };
+        private static readonly JsonSerializerOptions _readJson = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+
+        // .corn / .json packs: one reader and one writer for Import, Export, presets and --pack.
+        public static SelectionPack ReadPack(string path) =>
+            JsonSerializer.Deserialize<SelectionPack>(File.ReadAllText(path), _readJson);
+
+        public static void WritePack(string path, SelectionPack pack) =>
+            File.WriteAllText(path, JsonSerializer.Serialize(pack, _json));
 
         public static AppSettings Load()
         {

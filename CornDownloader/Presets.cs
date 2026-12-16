@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
 
 namespace CornDownloader
 {
@@ -69,12 +68,11 @@ namespace CornDownloader
             try
             {
                 if (!Directory.Exists(AppPaths.PresetsDir)) return list;
-                var opts = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
                 foreach (var file in Directory.GetFiles(AppPaths.PresetsDir, "*.corn").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
                 {
                     try
                     {
-                        var pack = JsonSerializer.Deserialize<SelectionPack>(File.ReadAllText(file), opts);
+                        var pack = SettingsManager.ReadPack(file);
                         if (pack?.Apps == null || pack.Apps.Count == 0) continue;
                         list.Add(new Preset
                         {
@@ -99,7 +97,7 @@ namespace CornDownloader
             if (safe.Length == 0) safe = "preset";
             string path = Path.Combine(AppPaths.PresetsDir, safe + ".corn");
             pack.Name = name;
-            File.WriteAllText(path, JsonSerializer.Serialize(pack, new JsonSerializerOptions { WriteIndented = true }));
+            SettingsManager.WritePack(path, pack);
             return path;
         }
     }

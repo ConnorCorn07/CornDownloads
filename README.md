@@ -119,18 +119,18 @@ exit $p.ExitCode
 
 ## App Catalog
 
-**177 apps** across 8 categories:
+**260 apps** across 8 categories:
 
 | Category | Apps |
 |---|---|
-| 🌐 Browsers | Firefox, Chrome, Brave, Chromium, Opera GX, Tor Browser, Waterfox, LibreWolf, Min, Zen, Vivaldi, Floorp |
-| 💻 Dev Tools | VS Code, Visual Studio 2026, Visual Studio 2022, .NET 10 SDK, Git, GitHub CLI, Node.js, Bun, Python, Java 21 (Temurin), Windows Terminal, GitHub Desktop, Postman, Bruno, Insomnia, Docker, PowerShell 7, Oh My Posh, JetBrains Toolbox, Zed, Sublime Text, Neovim, WSL, HeidiSQL, DBeaver, WinMerge, PuTTY, WinSCP, CMake, Blockbench, PyPy, Rust, Go, Android Studio |
-| 🎬 Media & Entertainment | VLC, Spotify, OBS, Audacity, HandBrake, MPC-HC, iTunes, Plex, Kodi, Stremio, foobar2000, ImageGlass, FreeTube, yt-dlp, GIMP, Krita, Inkscape, Paint.NET, Kdenlive, Shotcut, Streamlink Twitch GUI, Blender, and more |
-| 📋 Productivity | Notion, Obsidian, Joplin, Logseq, Zotero, Anki, Slack, Zoom, Signal, Telegram, LibreOffice, ONLYOFFICE, SumatraPDF, Notepad++, ShareX, Thunderbird, Stretchly, Greenshot, WhatsApp Desktop, Ferdium, Flow Launcher, Espanso, Claude Desktop, and more |
-| 🎮 Gaming | Steam, Epic Games, GOG Galaxy, EA App, Ubisoft Connect, Discord, MSI Afterburner, RivaTuner, Playnite, RetroArch, Minecraft, Prism Launcher, Heroic, Xbox App, Sunshine, Moonlight, Parsec, Medal, Itch.io, Battle.net, Rockstar Games Launcher, Vortex, Mod Organizer 2, CapFrameX |
-| 🔧 Utilities & System Tools | 7-Zip, NanaZip, Everything Search, CPU-Z, HWiNFO, HWMonitor, CrystalDiskInfo, CrystalDiskMark, WinDirStat, WizTree, Autoruns, Process Explorer, PowerToys, GPU-Z, DDU, Revo Uninstaller, Bulk Crap Uninstaller, Microsoft PC Manager, BleachBit, Bulk Rename Utility, System Informer, Ventoy, Rufus, Ditto, AutoHotkey, LocalSend, RustDesk, qBittorrent, Tailscale, and more |
-| 🎨 Customization | Rainmeter, Lively Wallpaper, TranslucentTB, StartAllBack, EarTrumpet, Windhawk, YASB, ModernFlyouts, Komorebi, GlazeWM, ExplorerPatcher, FancyZones (PowerToys), Auto Dark Mode, Nilesoft Shell, Twinkle Tray |
-| 🛡️ Security & Privacy | Bitwarden, KeePassXC, VeraCrypt, Cryptomator, Malwarebytes, Wireshark, Burp Suite Community, HxD, simplewall, Portmaster, O&O ShutUp10++, ProtonVPN, WireGuard, OpenVPN |
+| 🌐 Browsers | Firefox, Chrome, Brave, Chromium, Ungoogled Chromium, Opera GX, Tor Browser, Mullvad Browser, Waterfox, LibreWolf, Min, Zen, Vivaldi, Floorp |
+| 💻 Dev Tools | VS Code, VSCodium, Cursor, Visual Studio 2026, Visual Studio 2022, VS Build Tools, .NET 10 SDK, Git, GitHub CLI, lazygit, Node.js, pnpm, Bun, Deno, Python, uv, Java 25 (Temurin), Ollama, LM Studio, Godot, Unity Hub, Podman Desktop, MobaXterm, Windows Terminal, GitHub Desktop, Postman, Bruno, Insomnia, Docker, PowerShell 7, Oh My Posh, JetBrains Toolbox, Zed, Sublime Text, Neovim, WSL, HeidiSQL, DBeaver, WinMerge, PuTTY, WinSCP, CMake, Blockbench, PyPy, Rust, Go, Android Studio |
+| 🎬 Media & Entertainment | VLC, Spotify, OBS, Audacity, HandBrake, MPC-HC, iTunes, Plex, Kodi, Stremio, foobar2000, ImageGlass, FreeTube, yt-dlp, GIMP, Krita, Inkscape, Paint.NET, Kdenlive, Shotcut, Streamlink Twitch GUI, Blender, mpv, Jellyfin, ScreenToGif, Upscayl, IrfanView, darktable, REAPER, Voicemeeter, Stream Deck, and more |
+| 📋 Productivity | Notion, Obsidian, Joplin, Logseq, Zotero, Anki, Slack, Zoom, Signal, Telegram, LibreOffice, ONLYOFFICE, SumatraPDF, Notepad++, ShareX, Thunderbird, Stretchly, Greenshot, WhatsApp Desktop, Ferdium, Flow Launcher, Espanso, Claude Desktop, ChatGPT, Teams, Element, Google Drive, Dropbox, Proton Drive, draw.io, PDF24, calibre, Xournal++, and more |
+| 🎮 Gaming | Steam, Epic Games, GOG Galaxy, EA App, Ubisoft Connect, Discord, MSI Afterburner, RivaTuner, Playnite, RetroArch, Minecraft, Prism Launcher, Heroic, Xbox App, Sunshine, Moonlight, Parsec, Medal, Itch.io, Battle.net, Rockstar Games Launcher, Vortex, Mod Organizer 2, CapFrameX, Modrinth App, CurseForge, Amazon Games, GeForce NOW, PCSX2, PPSSPP, DuckStation, Cemu, SteelSeries GG, Corsair iCUE, OpenRGB, SignalRGB, Mumble |
+| 🔧 Utilities & System Tools | 7-Zip, NanaZip, Everything Search, CPU-Z, HWiNFO, HWMonitor, CrystalDiskInfo, CrystalDiskMark, WinDirStat, WizTree, Autoruns, Process Explorer, PowerToys, GPU-Z, DDU, Revo Uninstaller, Bulk Crap Uninstaller, Microsoft PC Manager, BleachBit, Bulk Rename Utility, System Informer, Ventoy, Rufus, Ditto, AutoHotkey, LocalSend, RustDesk, qBittorrent, Tailscale, Sysinternals Suite, Fan Control, Libre Hardware Monitor, OCCT, PeaZip, Files, TeraCopy, TreeSize, QuickLook, f.lux, Sandboxie Plus, balenaEtcher, Raspberry Pi Imager, AnyDesk, TeamViewer, Angry IP Scanner, and more |
+| 🎨 Customization | Rainmeter, Lively Wallpaper, TranslucentTB, StartAllBack, EarTrumpet, Windhawk, YASB, Komorebi, GlazeWM, Zebar, ExplorerPatcher, FancyZones (PowerToys), Auto Dark Mode, Nilesoft Shell, Twinkle Tray, Seelen UI, Open-Shell, Mica For Everyone, WinDynamicDesktop |
+| 🛡️ Security & Privacy | Bitwarden, KeePassXC, VeraCrypt, Cryptomator, Malwarebytes, Wireshark, Burp Suite Community, HxD, simplewall, Portmaster, O&O ShutUp10++, ProtonVPN, Mullvad VPN, WireGuard, OpenVPN, VirtualBox, x64dbg, ImHex, dnSpyEx, Autopsy, ZAP, mitmproxy, Fiddler Classic, Process Monitor, Sysmon, Gpg4win, KeePass, Proton Pass, Ente Auth, Yubico Authenticator |
 
 ---
 

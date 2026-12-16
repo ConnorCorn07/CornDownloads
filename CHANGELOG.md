@@ -2,6 +2,25 @@
 
 All notable changes to Corn Downloader from **1.3.0** onward. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+Catalog health pass, a winget → direct-download fallback, two picker fixes and 84 new apps.
+
+### Fixed
+- **Broken catalog entries:** Auto Dark Mode's winget id was renamed (`Armin2208.WindowsAutoNightMode` → `ArminOsaj.AutoDarkMode`), so it could never install. RustDesk was pulled from winget-pkgs in March 2026 and Medal's winget installer link now 404s; both have a direct download as a fallback.
+- **winget failures with a working direct link:** when winget can't find the package, can't download the installer, hits a stale hash or has no installer for the machine, apps that also have a direct URL (Firefox, Chrome, Steam, Discord, Spotify and others) now fall back to it automatically instead of failing.
+- **Version picker:** for an app pinned by a pack or `--pack`, opening "ver ▾" never loaded winget's version list, and when winget returned no versions it quietly dropped the pin.
+- **Turkish (and other) locales:** category badges, sidebar labels and section headers used culture-sensitive upper-casing ("MEDİA"). They now use invariant casing.
+
+### Changed
+- Python now installs **3.15** (3.12 is security-fix-only and has no new Windows installers) and Java installs **Temurin 25 LTS** (was 21). Their Ids are unchanged, so existing packs and presets still match.
+- NVIDIA App direct link bumped to **11.0.9.603**.
+- Removed **ModernFlyouts**: the project is archived and its last release was in 2021.
+- Pack reading and writing (Import, Export, presets and `--pack`) share one code path and cached JSON options; downloads use the `Memory<byte>` stream overloads.
+
+### Added
+- **84 apps** (catalog is now 260). New: Mullvad Browser, Ungoogled Chromium, Cursor, VSCodium, VS Build Tools 2026, uv, pnpm, Deno, lazygit, Godot, Unity Hub, Ollama, LM Studio, Podman Desktop, MobaXterm, mpv, Jellyfin Media Player, ScreenToGif, Upscayl, IrfanView, darktable, REAPER, Voicemeeter Banana, Elgato Stream Deck, Microsoft Teams, Element, ChatGPT Desktop, Google Drive, Dropbox, Proton Drive, draw.io, PDF24 Creator, calibre, Xournal++, Modrinth App, CurseForge, Amazon Games, GeForce NOW, PCSX2, PPSSPP, DuckStation, Cemu, SteelSeries GG, Corsair iCUE, OpenRGB, SignalRGB, Mumble, Sysinternals Suite, Fan Control, Libre Hardware Monitor, OCCT, PeaZip, Files, TeraCopy, TreeSize Free, QuickLook, f.lux, Sandboxie Plus, balenaEtcher, Raspberry Pi Imager, AnyDesk, TeamViewer, Angry IP Scanner, Seelen UI, Open-Shell, Mica For Everyone, WinDynamicDesktop, Zebar, VirtualBox, x64dbg, ImHex, dnSpyEx, Autopsy, ZAP, mitmproxy, Fiddler Classic, Process Monitor, Sysmon, Gpg4win, KeePass, Proton Pass, Ente Auth, Yubico Authenticator, Mullvad VPN.
+
 ## [1.4.0] - 2026-11-26
 
 Presets, uninstall, status filters, a darker window, a per-monitor DPI pass, a round of bug fixes and 57 new catalog apps.

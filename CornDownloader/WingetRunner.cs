@@ -23,6 +23,9 @@ namespace CornDownloader
         public const int WingetInstallRebootToInstall  = unchecked((int)0x8A15010A);
         public const int WingetInstallRebootInitiated  = unchecked((int)0x8A15010B);
         public const int WingetInstallCancelledByUser  = unchecked((int)0x8A15010C);
+        public const int WingetDownloadFailed          = unchecked((int)0x8A150008);  // installer URL dead / blocked
+        public const int WingetNoApplicableInstaller   = unchecked((int)0x8A150010);  // nothing for this arch/scope
+        public const int WingetInstallerHashMismatch   = unchecked((int)0x8A150011);  // vendor "latest" link moved on, manifest is stale
         public const int WingetNoPackageFound          = unchecked((int)0x8A150014);  // id not in any source
         public const int WingetPackageInUse            = unchecked((int)0x8A150101);  // app is running
         public const int WingetFileInUse               = unchecked((int)0x8A150103);
@@ -49,6 +52,12 @@ namespace CornDownloader
         public static bool IsBusy(int code) =>
             code == WingetInstallInProgress || code == MsiAnotherInstallInProgress;
 
+        // winget couldn't get a working installer at all (package pulled from the repo, dead
+        // download link, stale hash). The app's own direct link may still work.
+        public static bool IsWingetSourceProblem(int code) =>
+            code == WingetNoPackageFound || code == WingetDownloadFailed ||
+            code == WingetInstallerHashMismatch || code == WingetNoApplicableInstaller;
+
         public static bool NeedsReboot(int code) =>
             code == MsiRebootRequired || code == MsiRebootInitiated ||
             code == WingetInstallRebootToFinish || code == WingetInstallRebootToInstall || code == WingetInstallRebootInitiated;
@@ -65,6 +74,9 @@ namespace CornDownloader
             WingetInstallRebootInitiated   => "success — reboot initiated",
             WingetInstallCancelledByUser   => "cancelled by user (UAC declined?)",
             WingetNoPackageFound           => "package not found in winget sources (id renamed or removed?)",
+            WingetDownloadFailed           => "winget couldn't download the installer",
+            WingetNoApplicableInstaller    => "no installer for this architecture or scope",
+            WingetInstallerHashMismatch    => "installer hash mismatch (winget manifest is out of date)",
             WingetPackageInUse             => "the app is running — close it and retry",
             WingetPackageInUseByApp        => "files are in use by another app — close it and retry",
             WingetFileInUse                => "a file the installer needs is in use",
