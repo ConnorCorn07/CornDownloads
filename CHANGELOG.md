@@ -2,7 +2,7 @@
 
 All notable changes to Corn Downloader from **1.3.0** onward. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.4.1] - 2026-12-16
 
 Catalog health pass, a winget → direct-download fallback, two picker fixes and 84 new apps.
 
@@ -16,6 +16,7 @@ Catalog health pass, a winget → direct-download fallback, two picker fixes and
 - Python now installs **3.15** (3.12 is security-fix-only and has no new Windows installers) and Java installs **Temurin 25 LTS** (was 21). Their Ids are unchanged, so existing packs and presets still match.
 - NVIDIA App direct link bumped to **11.0.9.603**.
 - Removed **ModernFlyouts**: the project is archived and its last release was in 2021.
+- Version bumped to **1.4.1** (`CornDownloader.csproj`, `App.manifest`, README).
 - Pack reading and writing (Import, Export, presets and `--pack`) share one code path and cached JSON options; downloads use the `Memory<byte>` stream overloads.
 
 ### Added
@@ -97,5 +98,6 @@ Audit pass on top of 1.3.0: every catalog link and winget ID was checked against
 ### Project structure
 - File and folder names are now PascalCase in git as well as on disk (1.3.0 only renamed them on disk): the `CornDownloader/` folder, `MainForm.cs`, `Program.cs`, `DownloadManager.cs`, `AppCatalog.cs`, `App.manifest`, `CornDownloader.csproj`, `CornDownloader.sln`.
 
+[1.4.1]: https://github.com/Corn-Systems/CornDownloader/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Corn-Systems/CornDownloader/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/Corn-Systems/CornDownloader/compare/v1.3.0...v1.3.1
